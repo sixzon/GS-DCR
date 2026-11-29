@@ -1,0 +1,39 @@
+{
+  "start": "2015-01-02",
+  "end": "2026-11-20",
+  "test_days": 2990,
+  "train_days": 2517,
+  "refit": 252,
+  "scenarios": 1000,
+  "assets": [
+    "SPY",
+    "IEF",
+    "TLT",
+    "GLD",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "XLE",
+    "XLK",
+    "XLF",
+    "LQD"
+  ],
+  "experiment": "macro",
+  "price_sha256": "6d05c7a8b7e3cdd03331666c67118d2b27bf1547928c04d6e2dc7d9daa6e53fe",
+  "seed": 11,
+  "features": [
+    "etf_lag_log_vix",
+    "VIXCLS",
+    "VIXCLS_available",
+    "DGS10",
+    "DGS10_available",
+    "T10Y2Y",
+    "T10Y2Y_available",
+    "BAMLH0A0HYM2",
+    "BAMLH0A0HYM2_available",
+    "NFCI",
+    "NFCI_available"
+  ],
+  "macro_sha256": "153be18d3eab544da76d0bde6b9b8c921edb4c45904fcf3c4391b1b6bd7f1a31"
+}

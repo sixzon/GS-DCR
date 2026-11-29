@@ -1,0 +1,21 @@
+{
+  "start": "2025-10-01 00:15:00",
+  "end": "2025-12-01 00:00:00",
+  "test_days": 5856,
+  "unit": "15min",
+  "train_bars": 2879,
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "archives": {
+    "BTCUSDT-1m-2025-09.zip": "52bb4a4a52afbcc0af77e3eb92c114bf810982ca63bf02f8fe15062e59c5f44b",
+    "BTCUSDT-1m-2025-10.zip": "985d878cacbfdde85c9e0da2e8830ab913fe01bfdcde6e488563d8194df11f6b",
+    "BTCUSDT-1m-2025-11.zip": "c54159d1216ab07f040a96d6678748e8746ac4200cba373fb6b758f2cdd1e5e5",
+    "ETHUSDT-1m-2025-09.zip": "2912831352b3e194ac38f7a66a373ea78f138dfd4fe5a3ac25acb80c5ccaa0ec",
+    "ETHUSDT-1m-2025-10.zip": "a384d1bea37e4f59f7cae491a6f3f2dffe262259a4a0bc9324310a9aef16a843",
+    "ETHUSDT-1m-2025-11.zip": "30b80de8cbbd68edf2b2bf76154f60e6edb0f8365e08e6d5afc63657e26e0f7c"
+  },
+  "scenarios": 500,
+  "refit": 252
+}

@@ -1,0 +1,17 @@
+engine,seed,mode,portfolio,level,event,days_after_end,followup_days
+fhs,11,aci,equal,0.975,covid,,0
+fhs,11,gate,equal,0.975,covid,,0
+fhs,11,experts,equal,0.975,covid,,0
+fhs,11,raw,equal,0.975,covid,,0
+fhs,11,var_only,equal,0.975,covid,,0
+fhs,11,pot,equal,0.975,covid,,0
+g1,11,aci,equal,0.975,covid,,0
+g1,11,gate,equal,0.975,covid,,0
+g1,11,experts,equal,0.975,covid,,0
+g1,11,raw,equal,0.975,covid,,0
+g1,11,var_only,equal,0.975,covid,,0
+g1dit,11,aci,equal,0.975,covid,,0
+g1dit,11,gate,equal,0.975,covid,,0
+g1dit,11,experts,equal,0.975,covid,,0
+g1dit,11,raw,equal,0.975,covid,,0
+g1dit,11,var_only,equal,0.975,covid,,0

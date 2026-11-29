@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.part
+*.tmp
+external/
+.ruff_cache/
+/GS-DCR-project.zip

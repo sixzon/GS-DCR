@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GS-DCR · 跨资产尾部风险回测</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f5ef;--fg:#172f32;--card:#fffefa;--line:#b8c7c4;--teal:#007a71;--rose:#af3a46;--stress:#b1874c26;--soft:#607674}
+@media(prefers-color-scheme:dark){:root{--bg:#142325;--fg:#e3eae6;--card:#203033;--line:#526463;--teal:#54d5c3;--rose:#ff969d;--soft:#a1b9b6}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:32px 4vw}header{border-bottom:2px solid var(--teal);padding-bottom:14px}h1{font-size:clamp(25px,4vw,42px);letter-spacing:-.04em;margin:.2em 0}h2{font-size:19px;margin:0 0 .5em}p{margin:.4em 0;color:var(--soft)}.controls,.stats{display:flex;flex-wrap:wrap;gap:15px;margin:18px 0}label,small{display:block;font-size:13px;color:var(--soft)}select{display:block;min-width:100px;background:var(--card);color:var(--fg);padding:6px;border:1px solid var(--line);border-radius:4px}article,section{margin:16px 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:5px}canvas{width:100%;height:180px;display:block}.stats>div{min-width:98px}.stats b{font-size:21px;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:7px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}section{overflow:auto}footer{font-size:13px;color:var(--soft)}
+</style>
+<main><header><small>GS-DCR / 日频样本外实验</small><h1>跨资产组合尾部风险回测</h1><p>__INTERVAL__ · __DAYS__ 个交易日 · 主种子 11</p></header>
+<div class="controls" id="filters"></div><div class="stats" id="stats"></div><p id="status">正在载入逐日预测。</p>
+<article><h2>组合损失与风险预测</h2><p>灰线为实际损失，绿色为 VaR，红色为 ES。浅色背景标出预先指定的压力窗口。</p><canvas id="risk"></canvas></article>
+<article><h2>250 日滚动超限率</h2><p>红线为名义超限率。</p><canvas id="rolling"></canvas></article>
+<article><h2>漂移门控</h2><p>绿线为预测时可见的对数证据，红色标记对应提高学习率的日期。</p><canvas id="gate"></canvas></article>
+<section><h2>压力窗口内的等权组合</h2><p>主水平 97.5%。按 FZ0 从低到高排列。Z2 的校准目标为零。</p><table><thead><tr><th>生成器 / 校准</th><th>超限次数</th><th>超限率</th><th>Z2</th><th>FZ0</th></tr></thead><tbody>__TABLE__</tbody></table></section>
+__IMAGES__<footer>现货收盘复权价快照 · 损失为简单收益的相反数 · 日级序列在本文件内离线读取</footer></main>
+<script type="application/octet-stream" id="encoded">__PAYLOAD__</script>
+<script>
+(async function(){
+ const el=id=>document.getElementById(id), css=s=>getComputedStyle(document.documentElement).getPropertyValue(s).trim();
+ let data;
+ try {
+   const bytes=Uint8Array.from(atob(el('encoded').textContent),c=>c.charCodeAt(0));
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+   data=JSON.parse(await new Response(stream).text());
+ } catch(e) {el('status').textContent='此浏览器无法解压内嵌的逐日序列。压力期汇总可在下方查看。';return;}
+ const paths=Object.keys(data.paths).map(k=>k.split('/')), selects=[], initial=['g1','gate','equal','0.975'];
+ function fill(start){
+   for(let i=start;i<4;i++){
+     const choices=[...new Set(paths.filter(row=>selects.slice(0,i).every((s,j)=>row[j]===s.value)).map(r=>r[i]))];
+     const s=selects[i], old=s.value||initial[i];s.replaceChildren(...choices.map(v=>new Option(v,v)));if(choices.includes(old))s.value=old;
+   }
+ }
+ ['生成器','校准方式','组合','置信水平'].forEach((title,i)=>{const l=document.createElement('label'),s=document.createElement('select');l.textContent=title;l.append(s);el('filters').append(l);selects.push(s);s.onchange=()=>{fill(i+1);render();};});
+ function chart(id,lines,pct,fast){
+   const canvas=el(id),dpr=window.devicePixelRatio||1,W=canvas.clientWidth,H=canvas.clientHeight;
+   canvas.width=W*dpr;canvas.height=H*dpr;const c=canvas.getContext('2d');c.scale(dpr,dpr);
+   const left=52,right=W-12,top=12,bottom=H-25,n=data.dates.length,x=i=>left+i*(right-left)/(n-1);
+   const vals=lines.flatMap(l=>l[0]).filter(Number.isFinite), hi=Math.max(0.001,...vals),lo=Math.min(0,...vals),y=v=>bottom-(v-lo)/(hi-lo)*(bottom-top);
+   for(let i=0;i<n;i++)if(data.stress[i]){c.fillStyle=css('--stress');c.fillRect(x(i),top,(right-left)/(n-1),bottom-top);}
+   c.font='11px sans-serif';for(let i=0;i<4;i++){const v=lo+i*(hi-lo)/3;c.fillStyle=css('--soft');c.fillText(pct?(100*v).toFixed(1)+'%':v.toFixed(1),1,y(v)+3);c.strokeStyle=css('--line');c.lineWidth=.4;c.beginPath();c.moveTo(left,y(v));c.lineTo(right,y(v));c.stroke();}
+   for(const [series,color] of lines){c.beginPath();let seen=false;c.strokeStyle=css(color);c.lineWidth=1;series.forEach((v,i)=>{if(!Number.isFinite(v)){seen=false;return;}if(seen)c.lineTo(x(i),y(v));else c.moveTo(x(i),y(v));seen=true;});c.stroke();}
+   if(fast) fast.forEach((v,i)=>{if(v>8){c.fillStyle=css('--rose');c.fillRect(x(i),top,1,4);}});
+   c.fillStyle=css('--soft');c.fillText(data.dates[0],left,H-2);c.fillText(data.dates[n-1],right-68,H-2);
+ }
+ function render(){
+   const [engine,mode,port,lev]=selects.map(s=>s.value),k=[engine,mode,port,lev].join('/'), [v,e,hit,gamma,log]=data.paths[k],loss=data.actual[port],m=data.metrics[k];
+   el('stats').replaceChildren(...['超限率','Kupiec p','条件覆盖 p','FZ0','Z2'].map((label,i)=>{const d=document.createElement('div'),l=document.createElement('small'),b=document.createElement('b');l.textContent=label;b.textContent=m[i]==null?'—':i===0?(m[i]*100).toFixed(2)+'%':m[i].toFixed(3);d.append(l,b);return d;}));
+   let count=0;const roll=hit.map((h,i)=>{count+=h;if(i>=250)count-=hit[i-250];return i>=249?count/250:null;});
+   const units=a=>a.map(x=>x/1e6);
+   chart('risk',[[units(loss),'--soft'],[units(v),'--teal'],[units(e),'--rose']],true);
+   chart('rolling',[[roll,'--teal'],[roll.map(()=>1-Number(lev)),'--rose']],true);
+   chart('gate',[[log,'--teal']],false,gamma);el('status').hidden=true;
+ }
+ fill(0);render();window.addEventListener('resize',render);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',render);
+})();
+</script></html>

@@ -1,0 +1,25 @@
+{
+  "source": "6d05c7a8b7e3cdd03331666c67118d2b27bf1547928c04d6e2dc7d9daa6e53fe",
+  "assets": [
+    "SPY",
+    "IEF",
+    "TLT",
+    "GLD",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "XLE",
+    "XLK",
+    "XLF",
+    "LQD"
+  ],
+  "start": "2015-01-02",
+  "end": "2026-11-20",
+  "train_days": 2517,
+  "test_days": 2990,
+  "scenarios": 1000,
+  "refit": 252,
+  "macro": "^VIX",
+  "experiment": "mamba"
+}

@@ -1,0 +1,20 @@
+{
+  "test_days": 192,
+  "unit": "60min bars",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "scenarios": 500,
+  "train_bars": 214,
+  "start": "2025-10-10 00:00:00",
+  "end": "2025-10-17 23:00:00",
+  "seed": 11,
+  "context": 24,
+  "pit_warmup": 32,
+  "kronos": false,
+  "archives": {
+    "BTCUSDT-1m-2025-10.zip": "985d878cacbfdde85c9e0da2e8830ab913fe01bfdcde6e488563d8194df11f6b",
+    "ETHUSDT-1m-2025-10.zip": "a384d1bea37e4f59f7cae491a6f3f2dffe262259a4a0bc9324310a9aef16a843"
+  }
+}

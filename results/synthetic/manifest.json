@@ -1,0 +1,24 @@
+{
+  "source": "synthetic-v1-seed73",
+  "assets": [
+    "SPY",
+    "IEF",
+    "TLT",
+    "GLD",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "XLE",
+    "XLK",
+    "XLF",
+    "LQD"
+  ],
+  "start": "2007-04-23",
+  "end": "2009-10-16",
+  "train_days": 600,
+  "test_days": 650,
+  "scenarios": 1000,
+  "refit": 252,
+  "macro": null
+}

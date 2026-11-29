@@ -1,0 +1,29 @@
+{
+  "start": "2025-10-24",
+  "end": "2026-11-20",
+  "test_days": 271,
+  "train_days": 5236,
+  "refit": 252,
+  "scenarios": 500,
+  "assets": [
+    "SPY",
+    "IEF",
+    "TLT",
+    "GLD",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "XLE",
+    "XLK",
+    "XLF",
+    "LQD"
+  ],
+  "experiment": "lora",
+  "price_sha256": "6d05c7a8b7e3cdd03331666c67118d2b27bf1547928c04d6e2dc7d9daa6e53fe",
+  "pit_start": "2025-09-10",
+  "warmup": 32,
+  "checkpoint_sha256": "a7d5f37e2e9fbd9891f7d7d4f72574512dd1f704fee14223e0a8cd0fbf54197c",
+  "tokenizer_sha256": "b97ec46b3b72160509e289183eaf7bdf5f0dac5bb9b49522f6d46638a99a8717",
+  "h2": false
+}
